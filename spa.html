@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริการสปา</title>
+    <style>
+        /* === CSS ทั้งหมดยังคงเหมือนเดิมทุกประการ === */
+        body { margin: 0; font-family: sans-serif; background-color: #e9ecef; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; padding: 10px 20px; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-left .logo-placeholder img { height: 50px; }
+        .navbar-right { display: flex; align-items: center; gap: 10px; }
+        .btn { display: inline-block; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; color: white; text-decoration: none; text-align: center; }
+        .btn-home { background-color: #6c757d; }
+        .btn-feature { background-color: #17a2b8; }
+        .btn-login { background-color: #007bff; }
+        .btn-signup { background-color: #28a745; }
+        .btn:hover { opacity: 0.9; }
+        main { padding: 40px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .service-item { display: flex; gap: 30px; align-items: center; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 40px; }
+        .service-item:nth-child(even) { flex-direction: row-reverse; }
+        .service-image { flex: 1; }
+        .service-image img { width: 100%; height: auto; border-radius: 8px; display: block; }
+        .service-details { flex: 1; }
+        .service-details h2 { margin-top: 0; color: #333; font-size: 28px; }
+        .service-details .description { color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+        .booking-controls { display: flex; gap: 15px; align-items: center; margin: 25px 0; }
+        .booking-controls select { flex-grow: 1; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        .btn-book { background-color: #c82333; white-space: nowrap; }
+        .service-sub-details h3 { font-size: 18px; border-bottom: 2px solid #17a2b8; padding-bottom: 8px; margin-bottom: 15px; }
+        .detail-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 16px; color: #444; }
+        .detail-item:last-child { border-bottom: none; }
+        .plus-icon { font-weight: bold; font-size: 20px; color: #17a2b8; }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR (อัปเดตลิงก์ 'สปา' ให้ชี้มาที่หน้านี้) ========== -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-placeholder">
+                <img src="รูป/f874c784-cdba-4a2c-8941-5e3048b08beb.jpg" alt="โลโก้">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn btn-home">หน้าหลัก</a>
+            <a href="massage.html" class="btn btn-feature">นวด</a>
+            <a href="spa.html" class="btn btn-feature">สปา</a>
+            <a href="rehab.html" class="btn btn-feature">ฟื้นฟูร่างกาย</a>
+            <a href="login.html" class="btn btn-login">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn btn-signup">สมัครสมาชิก</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            
+            <!-- ====== รายการที่ 1 (รูปซ้าย, ข้อมูลขวา) ====== -->
+<div class="service-item">
+    <div class="service-image">
+        <img src="รูป/8c20ea6c-cce7-45df-b6e7-867d8e4b4019.jpg" alt="สครับขัดผิว">
+    </div>
+    <div class="service-details">
+        <!-- เริ่มฟอร์มตรงนี้ -->
+        <form action="booking.php" method="GET">
+            <h2>สครับขัดผิวกาย</h2>
+            <p class="description">โปรแกรมผลัดเซลล์ผิวที่เสื่อมสภาพอย่างอ่อนโยนด้วยสครับจากธรรมชาติ เผยผิวใหม่ที่เนียนนุ่ม ชุ่มชื้น และกระจ่างใสทั่วเรือนร่าง</p>
+            
+            <input type="hidden" name="service_name" value="สครับขัดผิวกาย">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="60|1500">60 นาที - 1,500 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+            <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>เลือกชนิดสครับ (กาแฟ, เกลือทะเล, น้ำตาล)</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>อบไอน้ำสมุนไพรเปิดรูขุมขน</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ทาโลชั่นบำรุงผิวหลังสครับ</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+            <!-- ====== รายการที่ 2 (ข้อมูลซ้าย, รูปขวา) ====== -->
+<div class="service-item">
+    <div class="service-image">
+        <img src="รูป/b7e6c057-e1de-458a-8e5e-fdd402afd6b7.jpg" alt="พอกตัวบำรุงผิว">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>พอกตัวบำรุงผิว (Body Wrap)</h2>
+            <p class="description">บำรุงผิวอย่างล้ำลึกด้วยการพอกตัวจากโคลนธรรมชาติหรือสาหร่ายทะเล ช่วยดีท็อกซ์ผิวและเติมแร่ธาตุที่สำคัญ ทำให้ผิวเปล่งปลั่งสุขภาพดี</p>
+            
+            <input type="hidden" name="service_name" value="พอกตัวบำรุงผิว (Body Wrap)">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="75|1800">75 นาที - 1,800 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+            <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>เลือกสูตรพอกผิว (โคลน, สาหร่าย)</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ห่มผ้าไฟฟ้าเพื่อเพิ่มประสิทธิภาพ</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>อาบน้ำแร่ทำความสะอาด</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- ====== รายการที่ 3 (รูปซ้าย, ข้อมูลขวา) ====== -->
+        <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/295a2eb6-1283-455d-b3d1-c86d532e3ecf.jpg" alt="สปานวดหน้า">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>โปรแกรมสปานวดหน้า</h2>
+            <p class="description">ดูแลผิวหน้าอย่างครบวงจร ตั้งแต่การทำความสะอาดล้ำลึก, การนวดกระตุ้นการไหลเวียนโลหิต, และการมาร์กหน้าเพื่อคืนความสดใส</p>
+            
+            <input type="hidden" name="service_name" value="โปรแกรมสปานวดหน้า">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                     <option value="60|1600">60 นาที - 1,600 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>ทำความสะอาดและสครับผิวหน้า</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>นวดกดจุดบริเวณใบหน้า</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>มาร์กหน้าตามสภาพผิว</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- ====== รายการที่ 4 (ข้อมูลซ้าย, รูปขวา) ====== -->
+        <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/d3af3739-1d5f-451f-9c17-c4321236809b.jpg" alt="วารีบำบัด">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>วารีบำบัด (Hydrotherapy)</h2>
+            <p class="description">ผ่อนคลายกล้ามเนื้อและความเครียดในอ่างน้ำวนระบบจากุซซี่ พร้อมการบำบัดด้วยเกลือสปาและน้ำมันหอมระเหยชั้นเลิศ</p>
+            
+            <input type="hidden" name="service_name" value="วารีบำบัด (Hydrotherapy)">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="45|1200">45 นาที - 1,200 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>แช่ตัวในอ่างจากุซซี่ส่วนตัว</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>เกลือสปาหิมาลายัน</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>เลือกกลิ่นน้ำมันหอมระเหยได้</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- ====== รายการที่ 5 (รูปซ้าย, ข้อมูลขวา) ====== -->
+        <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/3751cfe0-18f8-47ac-b899-5254bf02368f.jpg" alt="แพ็กเกจสปา">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>แพ็กเกจสปาสวรรค์</h2>
+            <p class="description">การผสมผสานที่ลงตัวระหว่างการขัดผิว, นวดอโรมา, และการแช่น้ำนม เพื่อมอบประสบการณ์การพักผ่อนที่ดีที่สุดให้แก่คุณ</p>
+            
+            <input type="hidden" name="service_name" value="แพ็กเกจสปาสวรรค์">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="120|3500">120 นาที - 3,500 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>ขัดผิว 30 นาที</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>นวดอโรมา 60 นาที</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>แช่น้ำนม 30 นาที</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก - บริการนวดและสปาครบวงจร</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; background-color: #f8f9fa; }
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; display: flex; justify-content: space-between; align-items: center; background-color: rgba(255, 255, 255, 0.85); padding: 10px 20px; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.05); box-sizing: border-box; }
+        .navbar-left .logo-placeholder img {
+    height: 120px;         /* กำหนดความสูง (ขนาดตามที่คุณต้องการ) */
+    width: 120px;          /* กำหนดความกว้าง (ต้องเท่ากับความสูง) */
+    border-radius: 50%;   /* นี่คือโค้ดวิเศษที่ทำให้เป็นวงกลม */
+    object-fit: cover;    /* ป้องกันภาพบิดเบี้ยว ถ้าโลโก้เดิมไม่ใช่สี่เหลี่ยมจัตุรัส */
+}
+    /* === โค้ดสำหรับ Navbar รูปแบบใหม่ (Premium Design) === */
+
+/* --- 1. สไตล์ของ Navbar หลัก (Glassmorphism Effect) --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px; /* เพิ่ม padding ด้านข้างเล็กน้อย */
+    box-sizing: border-box;
+
+    /* เอฟเฟกต์กระจกฝ้า */
+    background-color: rgba(255, 255, 255, 0.65); /* พื้นหลังสีขาวโปร่งแสง */
+    backdrop-filter: blur(10px); /* ทำให้พื้นหลังที่อยู่ข้างใต้เบลอ */
+    -webkit-backdrop-filter: blur(10px); /* สำหรับ Safari */
+
+    /* เอฟเฟกต์ลอยตัว */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- 2. สไตล์ของโลโก้ (ทำให้คมชัด) --- */
+.navbar-left .logo-placeholder img {
+    height: 75px;
+    width: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.5); /* เพิ่มขอบขาวโปร่งแสงให้โลโก้ */
+}
+
+/* --- 3. จัดวางกลุ่มเมนูทางขวา --- */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* เพิ่มระยะห่างระหว่างปุ่ม */
+}
+
+/* --- 4. สไตล์ของลิงก์เมนูทั่วไป (Animated Underline) --- */
+.navbar-right a {
+    position: relative; /* สำคัญมากสำหรับทำ animation */
+    text-decoration: none;
+    color: #2d3748; /* สีเทาเข้มเกือบดำ ดูสบายตากว่าสีดำสนิท */
+    font-size: 16px;
+    font-weight: 600; /* ทำให้ตัวหนาขึ้น */
+    padding: 10px 5px;
+    background-color: transparent; /* เอาพื้นหลังออกทั้งหมด */
+    border: none;
+    transition: color 0.3s ease;
+}
+
+/* สร้างเส้นใต้ที่ซ่อนไว้ตอนแรก */
+.navbar-right a::after {
+    content: '';
+    position: absolute;
+    width: 0; /* ซ่อนไว้โดยให้ความกว้างเป็น 0 */
+    height: 2px;
+    background-color: #007bff; /* สีของเส้นใต้ */
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease-in-out; /* เอฟเฟกต์ตอนแสดงผล */
+}
+
+/* เมื่อเอาเมาส์ไปชี้ ให้เส้นใต้ขยายออก */
+.navbar-right a:hover::after {
+    width: 100%; /* ขยายจนเต็มความกว้าง */
+}
+
+/* --- 5. สไตล์ของปุ่ม "เข้าสู่ระบบ" (Ghost Button) --- */
+.navbar-right a.btn-login {
+    padding: 8px 20px;
+    border: 2px solid #007bff;
+    border-radius: 50px; /* ทำให้เป็นทรงแคปซูล */
+    color: #007bff;
+    transition: all 0.3s ease;
+}
+
+/* เมื่อชี้ที่ปุ่มเข้าสู่ระบบ ให้มีพื้นหลัง */
+.navbar-right a.btn-login:hover {
+    background-color: #007bff;
+    color: white;
+}
+.navbar-right a.btn-login:hover::after {
+    width: 0; /* ไม่ต้องมีเส้นใต้วิ่งออกมา */
+}
+
+
+/* --- 6. สไตล์ของปุ่ม "สมัครสมาชิก" (Primary CTA) --- */
+.navbar-right a.btn-signup {
+    padding: 10px 22px;
+    border-radius: 50px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.4);
+    transition: all 0.3s ease;
+}
+
+/* เมื่อชี้ที่ปุ่มสมัครสมาชิก ให้ยกตัวขึ้น */
+.navbar-right a.btn-signup:hover {
+    transform: translateY(-3px); /* ยกตัวขึ้น 3px */
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.5); /* ทำให้เงาชัดขึ้น */
+}
+.navbar-right a.btn-signup:hover::after {
+    width: 0; /* ไม่ต้องมีเส้นใต้วิ่งออกมา */
+}
+
+/* --- 7. สไตล์สำหรับตอนล็อกอินแล้ว --- */
+#welcome-message {
+    padding: 10px 15px;
+    font-size: 16px;
+    color: #2d3748;
+    font-weight: bold;
+}
+.btn-logout {
+    padding: 10px 22px !important;
+    border-radius: 50px !important;
+    background-color: #dc3545 !important;
+    color: white !important;
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4) !important;
+    transition: all 0.3s ease !important;
+}
+.btn-logout:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.5) !important;
+}
+.btn-logout:hover::after {
+    width: 0 !important;
+}
+        .hero-container { position: relative; width: 100%; height: 100vh; overflow: hidden; background-color: #333; }
+        .hero-slides { display: flex; width: 500%; height: 100%; transition: transform 0.8s ease-in-out; }
+        .slide { width: 20%; height: 100%; background-size: cover; background-position: center; }
+        .slide-1 { background-image: url('รูป/SPA-018_1000X640_woman-enjoying-stone-massage.jpg'); }
+        .slide-2 { background-image: url('รูป/10-Reasons-Why-Massage-Is-Good-For-You.jpg'); }
+        .slide-3 { background-image: url('รูป/fe0d4d28-bfcc-4ced-90b4-433e733b5db0.jpg'); }
+        .slide-4 { background-image: url('รูป/Rose-Spa-01-1920x1200.jpg'); }
+        .slide-5 { background-image: url('รูป/9457B2EBA77147648247B68B78759B87.jpg'); }
+        .hero-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; z-index: 10; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); }
+        .hero-content h1 { font-size: 48px; margin-bottom: 15px; font-weight: 600; }
+        .hero-content p { font-size: 22px; max-width: 600px; margin: 0 auto; }
+        .slide-dots { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 10; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background-color: rgba(255, 255, 255, 0.5); cursor: pointer; transition: background-color 0.3s ease; }
+        .dot.active { background-color: white; }
+        main { padding-top: 100px; padding-left: 20px; padding-right: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-placeholder">
+                <img src="รูป/f874c784-cdba-4a2c-8941-5e3048b08beb.jpg" alt="โลโก้">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn btn-home">หน้าหลัก</a>
+            <a href="massage.html" class="btn btn-feature">นวด</a>
+            <a href="spa.html" class="btn btn-feature">สปา</a>
+            <a href="rehab.html" class="btn btn-feature">ฟื้นฟูร่างกาย</a>
+            <a href="login.html" class="btn btn-login">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn btn-signup">สมัครสมาชิก</a>
+        </div>
+    </header>
+
+    <div class="hero-container">
+        <div class="hero-slides">
+            <div class="slide slide-1"></div>
+            <div class="slide slide-2"></div>
+            <div class="slide slide-3"></div>
+            <div class="slide slide-4"></div>
+            <div class="slide slide-5"></div>
+        </div>
+        <div class="hero-content">
+            <h1>ZON Q</h1>
+            <p>ที่สุดแห่งการบริการ นวด สปา และฟื้นฟูร่างกาย เพื่อคืนความสมดุลให้ชีวิตของคุณ</p>
+        </div>
+        <div class="slide-dots"></div>
+    </div>
+
+    <main>
+        <h2>บริการยอดนิยมของเรา</h2>
+        <p>เลือกดูบริการที่เหมาะกับคุณได้จากเมนูด้านบน</p>
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // โค้ดควบคุมสไลด์
+            const slidesContainer = document.querySelector('.hero-slides');
+            const totalSlides = document.querySelectorAll('.slide').length;
+            const dotsContainer = document.querySelector('.slide-dots');
+            let currentIndex = 0;
+            let slideInterval;
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                dot.addEventListener('click', () => { goToSlide(i); resetInterval(); });
+                dotsContainer.appendChild(dot);
+            }
+            const dots = document.querySelectorAll('.dot');
+            function goToSlide(index) { slidesContainer.style.transform = `translateX(-${index * (100 / totalSlides)}%)`; currentIndex = index; updateDots(); }
+            function updateDots() { dots.forEach((dot, index) => { dot.classList.toggle('active', index === currentIndex); }); }
+            function nextSlide() { currentIndex = (currentIndex + 1) % totalSlides; goToSlide(currentIndex); }
+            function startInterval() { slideInterval = setInterval(nextSlide, 5000); }
+            function resetInterval() { clearInterval(slideInterval); startInterval(); }
+            goToSlide(0); startInterval();
+
+            // โค้ดตรวจสอบการสมัครสมาชิกสำเร็จ
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('register') === 'success') {
+                alert('สมัครสมาชิกสำเร็จ! คุณสามารถเข้าสู่ระบบได้แล้ว');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        });
+        
+    </script>
+</body>
+</html>

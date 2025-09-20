@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริการนวด</title>
+    <style>
+        /* === CSS พื้นฐานและ Navbar (เหมือนหน้าอื่นๆ) === */
+        body { margin: 0; font-family: sans-serif; background-color: #e9ecef; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; padding: 10px 20px; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-left .logo-placeholder img { height: 50px; }
+        .navbar-right { display: flex; align-items: center; gap: 10px; }
+        .btn { display: inline-block; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; color: white; text-decoration: none; text-align: center; }
+        .btn-home { background-color: #6c757d; }
+        .btn-feature { background-color: #17a2b8; }
+        .btn-login { background-color: #007bff; }
+        .btn-signup { background-color: #28a745; }
+        .btn:hover { opacity: 0.9; }
+
+        /* === CSS สำหรับเนื้อหาหน้านี้โดยเฉพาะ === */
+        main { padding: 40px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* สไตล์สำหรับแต่ละรายการบริการ */
+        .service-item {
+            display: flex;
+            gap: 30px; /* ระยะห่างระหว่างรูปกับข้อมูล */
+            align-items: center;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 40px; /* ระยะห่างระหว่างแต่ละรายการ */
+        }
+
+        /* ทำให้รายการที่ 2, 4, ... สลับข้าง */
+        .service-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-image {
+            flex: 1; /* ให้รูปภาพกินพื้นที่ครึ่งหนึ่ง */
+        }
+        .service-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .service-details {
+            flex: 1; /* ให้ข้อมูลกินพื้นที่อีกครึ่งหนึ่ง */
+        }
+        .service-details h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 28px;
+        }
+        .service-details .description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        /* ส่วนของการจอง (ดรอปดาวน์และปุ่ม) */
+        .booking-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin: 25px 0;
+        }
+        .booking-controls select {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .btn-book {
+            background-color: #c82333; /* สีแดงสำหรับปุ่มจอง */
+            white-space: nowrap; /* ไม่ให้ปุ่มตัดคำ */
+        }
+
+        /* ส่วนของข้อมูลย่อย */
+        .service-sub-details h3 {
+            font-size: 18px;
+            border-bottom: 2px solid #17a2b8;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 16px;
+            color: #444;
+        }
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        .plus-icon {
+            font-weight: bold;
+            font-size: 20px;
+            color: #17a2b8;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR (เหมือนกับหน้าอื่นๆ) ========== -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-placeholder">
+                <img src="รูป/f874c784-cdba-4a2c-8941-5e3048b08beb.jpg" alt="โลโก้">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn btn-home">หน้าหลัก</a>
+            <a href="massage.html" class="btn btn-feature">นวด</a>
+            <a href="spa.html" class="btn btn-feature">สปา</a>
+            <a href="rehab.html" class="btn btn-feature">ฟื้นฟูร่างกาย</a>
+            <a href="login.html" class="btn btn-login">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn btn-signup">สมัครสมาชิก</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            
+            <!-- ====== รายการที่ 1 (รูปซ้าย, ข้อมูลขวา) ====== -->
+ <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/684a3b96-123d-4336-b1f5-ca06dfdff792.jpg" alt="นวดแผนไทย 4 มือ">
+    </div>
+
+    <div class="service-details">
+        
+        <!-- นี่ไงครับ <form> ที่เราต้องการได้ถูกสร้างขึ้นมาแล้ว! -->
+        <form action="booking.php" method="GET">
+            <h2>นวดแผนไทย 4 มือ</h2>
+            <p class="description">ศาสตร์การนวดแผนโบราณที่ใช้ผู้นวด 2 คนทำงานประสานกันอย่างลงตัว เพื่อคลายความเมื่อยล้าและฟื้นฟูพลังงานทั่วร่างกาย</p>
+            
+            <input type="hidden" name="service_name" value="นวดแผนไทย 4 มือ">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="60|1200">60 นาที - 1,200 บาท</option>
+                    <option value="90|1800">90 นาที - 1,800 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+            <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>การนวดกดจุดแบบซิงโครไนซ์</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>การยืดเส้นแบบองค์รวม</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>เครื่องดื่มสมุนไพรหลังนวด</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+
+    </div>
+</div>
+            <!-- ====== รายการที่ 2 (ข้อมูลซ้าย, รูปขวา) ====== -->
+    <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/fe0d4d28-bfcc-4ced-90b4-433e733b5db0.jpg" alt="นวดน้ำมันอโรมา">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>นวดน้ำมันอโรมา</h2>
+            <p class="description">ผ่อนคลายอย่างล้ำลึกด้วยการนวดที่ใช้น้ำมันหอมระเหยสกัดจากธรรมชาติ ช่วยบำรุงผิวพรรณและปรับสมดุลของอารมณ์</p>
+            <input type="hidden" name="service_name" value="นวดน้ำมันอโรมา">
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="60|1000">60 นาที - 1,000 บาท</option>
+                    <option value="90|1500">90 นาที - 1,500 บาท</option>
+                    <option value="120|1900">120 นาที - 1,900 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+            <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>เลือกกลิ่นน้ำมันได้ (ลาเวนเดอร์, ยูคาลิปตัส)</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>การนวดรีดเส้นด้วยน้ำมัน</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ผ้าอุ่นประคบหลัง</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- ====== รายการที่ 3 (รูปซ้าย, ข้อมูลขวา) ====== -->
+<div class="service-item">
+    <div class="service-image">
+        <img src="รูป/70ea886d-9cb9-4f56-bdca-a5870fec9fa8.jpg" alt="นวดหินร้อน">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>นวดหินร้อน</h2>
+            <p class="description">ใช้หินภูเขาไฟที่อุ่นกำลังดีวางตามจุดต่างๆ ของร่างกาย ความร้อนจะช่วยคลายกล้ามเนื้อที่ตึงเครียดและกระตุ้นการไหลเวียนโลหิต</p>
+            
+            <input type="hidden" name="service_name" value="นวดหินร้อน">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="90|2500">90 นาที - 2,500 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>การวางหินตามแนวกระดูกสันหลัง</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>การนวดคลึงด้วยหินร้อน</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+             <!-- ====== รายการที่ 4 (รูปขวา, ข้อมูลซ้าย) ====== -->
+    <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/b406ba50-7310-4e1f-96ee-dc24f0ab0c69.jpg" alt="นวดเท้า">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>นวดกดจุดฝ่าเท้า</h2>
+            <p class="description">การนวดที่เน้นบริเวณฝ่าเท้าซึ่งเป็นศูนย์รวมของเส้นประสาททั่วร่างกาย ช่วยปรับสมดุลและลดความอ่อนล้าได้เป็นอย่างดี</p>
+            
+            <input type="hidden" name="service_name" value="นวดกดจุดฝ่าเท้า">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="45|600">45 นาที - 600 บาท</option>
+                    <option value="60|800">60 นาที - 800 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>แช่เท้าด้วยน้ำสมุนไพร</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>นวดกดจุดด้วยไม้และมือ</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>นวดคลายเส้นบริเวณน่อง</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div> 
+            <!-- ====== รายการที่ 5 (รูปซ้าย, ข้อมูลขวา) ====== -->
+    <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/ae1b07f0-8e70-4710-99ac-aeefff610783.jpg" alt="นวดคอบ่าไหล่">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>นวดคอ บ่า ไหล่</h2>
+            <p class="description">โปรแกรมเร่งด่วนสำหรับผู้ที่มีอาการปวดตึงบริเวณคอ บ่า และไหล่ จากการทำงานหน้าคอมพิวเตอร์เป็นเวลานาน</p>
+            
+            <input type="hidden" name="service_name" value="นวดคอ บ่า ไหล่">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="30|500">30 นาที - 500 บาท</option>
+                    <option value="45|700">45 นาที - 700 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>นวดแบบไม่ใช้น้ำมัน</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ประคบร้อนเฉพาะจุด</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+    </main>
+
+</body>
+</html>

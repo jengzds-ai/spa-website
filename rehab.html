@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริการฟื้นฟูร่างกาย</title>
+    <style>
+        /* === CSS ทั้งหมดยังคงเหมือนเดิมทุกประการ === */
+        body { margin: 0; font-family: sans-serif; background-color: #e9ecef; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; padding: 10px 20px; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-left .logo-placeholder img { height: 50px; }
+        .navbar-right { display: flex; align-items: center; gap: 10px; }
+        .btn { display: inline-block; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; color: white; text-decoration: none; text-align: center; }
+        .btn-home { background-color: #6c757d; }
+        .btn-feature { background-color: #17a2b8; }
+        .btn-login { background-color: #007bff; }
+        .btn-signup { background-color: #28a745; }
+        .btn:hover { opacity: 0.9; }
+        main { padding: 40px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .service-item { display: flex; gap: 30px; align-items: center; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 40px; }
+        .service-item:nth-child(even) { flex-direction: row-reverse; }
+        .service-image { flex: 1; }
+        .service-image img { width: 100%; height: auto; border-radius: 8px; display: block; }
+        .service-details { flex: 1; }
+        .service-details h2 { margin-top: 0; color: #333; font-size: 28px; }
+        .service-details .description { color: #666; font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+        .booking-controls { display: flex; gap: 15px; align-items: center; margin: 25px 0; }
+        .booking-controls select { flex-grow: 1; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        .btn-book { background-color: #c82333; white-space: nowrap; }
+        .service-sub-details h3 { font-size: 18px; border-bottom: 2px solid #17a2b8; padding-bottom: 8px; margin-bottom: 15px; }
+        .detail-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #f0f0f0; font-size: 16px; color: #444; }
+        .detail-item:last-child { border-bottom: none; }
+        .plus-icon { font-weight: bold; font-size: 20px; color: #17a2b8; }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR (อัปเดตลิงก์ทั้งหมดให้ถูกต้อง) ========== -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-placeholder">
+                <img src="รูป/f874c784-cdba-4a2c-8941-5e3048b08beb.jpg" alt="โลโก้">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn btn-home">หน้าหลัก</a>
+            <a href="massage.html" class="btn btn-feature">นวด</a>
+            <a href="spa.html" class="btn btn-feature">สปา</a>
+            <a href="rehab.html" class="btn btn-feature">ฟื้นฟูร่างกาย</a>
+            <a href="login.html" class="btn btn-login">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn btn-signup">สมัครสมาชิก</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            
+            <!-- ====== รายการที่ 1 (รูปซ้าย, ข้อมูลขวา) ====== -->
+<div class="service-item">
+    <div class="service-image">
+        <img src="รูป/53408b9d-ba3d-4f8c-a8f2-aaef0da1d034.jpg" alt="กายภาพบำบัด">
+    </div>
+    <div class="service-details">
+        <!-- เริ่มฟอร์มตรงนี้ -->
+        <form action="booking.php" method="GET">
+            <h2>กายภาพบำบัดเฉพาะจุด</h2>
+            <p class="description">โปรแกรมการรักษาและฟื้นฟูร่างกายโดยนักกายภาพบำบัดผู้เชี่ยวชาญ เหมาะสำหรับผู้ที่มีอาการปวดเรื้อรังหรือได้รับบาดเจ็บจากการเล่นกีฬา</p>
+            
+            <input type="hidden" name="service_name" value="กายภาพบำบัดเฉพาะจุด">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="60|2000">ปรึกษาและรักษา 60 นาที - 2,000 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+            <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>ประเมินโครงสร้างร่างกาย</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>รักษาด้วยเครื่องมือ (Ultrasound/Laser)</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>แนะนำท่ากายบริหารเฉพาะบุคคล</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+            <!-- ====== รายการที่ 2 (ข้อมูลซ้าย, รูปขวา) ====== -->
+<div class="service-item">
+    <div class="service-image">
+        <img src="รูป/6a9b7083-008f-4916-b438-108725b5ddae.jpg" alt="บำบัดออฟฟิศซินโดรม">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>บำบัดออฟฟิศซินโดรม</h2>
+            <p class="description">ออกแบบมาเพื่อชาวออฟฟิศโดยเฉพาะ เน้นการคลายกล้ามเนื้อบริเวณคอ บ่า ไหล่ และหลังส่วนล่าง พร้อมปรับท่าทางการนั่งทำงานให้ถูกต้อง</p>
+            <input type="hidden" name="service_name" value="บำบัดออฟฟิศซินโดรม">
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="75|1800">75 นาที - 1,800 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+            <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>นวดคลายพังผืด</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>การยืดกล้ามเนื้อโดยผู้เชี่ยวชาญ</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ประคบร้อนสมุนไพร</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- ====== รายการที่ 3 (รูปซ้าย, ข้อมูลขวา) ====== -->
+        <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/db33aacd-0a06-4c28-a85d-ea67469a50ce.jpg" alt="ธาราบำบัด">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>ธาราบำบัด (Aquatic Therapy)</h2>
+            <p class="description">การออกกำลังกายในน้ำอุ่นเพื่อลดแรงกระแทกที่ข้อต่อ เหมาะสำหรับผู้สูงอายุหรือผู้ที่ต้องการฟื้นฟูร่างกายหลังการผ่าตัด</p>
+            
+            <input type="hidden" name="service_name" value="ธาราบำบัด (Aquatic Therapy)">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                     <option value="45|2500">โปรแกรมส่วนตัว 45 นาที - 2,500 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>ดูแลโดยนักธาราบำบัด 1 ต่อ 1</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>สระน้ำเกลือควบคุมอุณหภูมิ</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ใช้อุปกรณ์ออกกำลังกายในน้ำ</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+            <!-- ====== รายการที่ 4 (ข้อมูลซ้าย, รูปขวา) ====== -->
+        <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/07cb9be2-5726-4a2c-8583-0aa53b43d593.jpg" alt="ครอบแก้ว">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>การครอบแก้ว (Cupping Therapy)</h2>
+            <p class="description">ศาสตร์การแพทย์แผนจีนโบราณที่ช่วยกระตุ้นการไหลเวียนของเลือดและลมปราณ ลดอาการปวดเมื่อยกล้ามเนื้อได้อย่างมีประสิทธิภาพ</p>
+            
+            <input type="hidden" name="service_name" value="การครอบแก้ว (Cupping Therapy)">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="45|1300">45 นาที - 1,300 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>ครอบแก้วแบบแห้ง (Dry Cupping)</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ครอบแก้วแบบเคลื่อนที่ (Moving Cupping)</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ดื่มชาร้อนปรับสมดุล</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+
+            <!-- ====== รายการที่ 5 (รูปซ้าย, ข้อมูลขวา) ====== -->
+        <div class="service-item">
+    <div class="service-image">
+        <img src="รูป/033235b7-16cb-4270-b1d7-418b9bce7e0c.jpg" alt="ฟื้นฟูนักกีฬา">
+    </div>
+    <div class="service-details">
+        <form action="booking.php" method="GET">
+            <h2>แพ็กเกจฟื้นฟูนักกีฬา</h2>
+            <p class="description">โปรแกรมครบวงจรที่ผสมผสานการนวดสลายพังผืด (Deep Tissue) และการยืดกล้ามเนื้อเพื่อเพิ่มความยืดหยุ่นและลดความเสี่ยงในการบาดเจ็บ</p>
+            
+            <input type="hidden" name="service_name" value="แพ็กเกจฟื้นฟูนักกีฬา">
+
+            <div class="booking-controls">
+                <select name="duration_price" required>
+                    <option value="90|2800">90 นาที - 2,800 บาท</option>
+                </select>
+                <button type="submit" class="btn btn-book">จองทันที</button>
+            </div>
+             <div class="service-sub-details">
+                <h3>รายละเอียดในแพ็กเกจ</h3>
+                <div class="detail-item"><span>นวด Deep Tissue 60 นาที</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ยืดกล้ามเนื้อ (Stretching) 30 นาที</span><span class="plus-icon">+</span></div>
+                <div class="detail-item"><span>ใช้ปืนนวดไฟฟ้า (Massage Gun)</span><span class="plus-icon">+</span></div>
+            </div>
+        </form>
+    </div>
+</div>
+    </main>
+
+</body>
+</html>

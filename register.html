@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สมัครสมาชิก</title>
+    <style>
+        /* === คัดลอก CSS ทั้งหมดจาก index.html มาวางที่นี่ === */
+        body { margin: 0; font-family: sans-serif; background-color: #e9ecef; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; padding: 10px 20px; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-left .logo-placeholder img { height: 50px; }
+        .navbar-right { display: flex; gap: 10px; }
+        .btn { display: inline-block; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; color: white; text-decoration: none; text-align: center; }
+        .btn-home { background-color: #6c757d; }
+        .btn-login { background-color: #007bff; }
+        .btn-signup { background-color: #28a745; }
+        .btn:hover { opacity: 0.9; }
+        main { padding: 20px; }
+        .form-container { max-width: 400px; margin: 40px auto; padding: 30px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .form-container h2 { text-align: center; margin-bottom: 25px; color: #333; }
+        .form-container label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        .form-container input[type="text"], .form-container input[type="password"], .form-container input[type="tel"] { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <!-- === คัดลอก Header ทั้งหมดจาก index.html มาวางที่นี่ === -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-placeholder">
+                <img src="รูป/f874c784-cdba-4a2c-8941-5e3048b08beb.jpg" alt="โลโก้">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn btn-home">หน้าหลัก</a>
+            <a href="login.html" class="btn btn-login">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn btn-signup">สมัครสมาชิก</a>
+        </div>
+    </header>
+    <main>
+        <div class="form-container">
+            <form action="register_process.php" method="post">
+                <h2>สร้างบัญชีใหม่</h2>
+                <label for="reg-username">ชื่อผู้ใช้:</label>
+                <input type="text" id="reg-username" name="username" required>
+                <label for="reg-phone">เบอร์โทรศัพท์:</label>
+                <input type="tel" id="reg-phone" name="phone" required>
+             <label for="reg-password">รหัสผ่าน:</label>
+            <input type="password" id="reg-password" name="password" required>
+                <button type="submit" class="btn btn-signup" style="width:100%; margin-top: 15px;">สมัครสมาชิก</button>
+            </form>
+        </div>
+    </main>
+       <!-- === วางโค้ด Script ที่ถูกต้องนี้แทนที่ของเก่า === -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const registerForm = document.querySelector('form[action="register_process.php"]');
+        const passwordInput = document.getElementById('reg-password');
+
+        registerForm.addEventListener('submit', function(event) {
+            // --- ตรวจสอบความยาวรหัสผ่าน (6 ตัวขึ้นไป) ---
+            if (passwordInput.value.length < 6) { // <<< เปลี่ยนจาก !== เป็น <
+                // เปลี่ยนข้อความแจ้งเตือนด้วย
+                alert('รหัสผ่านต้องมีความยาวอย่างน้อย 6 ตัวอักษร');
+                event.preventDefault(); 
+            }
+        });
+    });
+</script>
+</body>
+</html>

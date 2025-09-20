@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ</title>
+    <style>
+        /* === คัดลอก CSS ทั้งหมดจาก index.html มาวางที่นี่ === */
+        body { margin: 0; font-family: sans-serif; background-color: #e9ecef; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; padding: 10px 20px; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .navbar-left .logo-placeholder img { height: 50px; }
+        .navbar-right { display: flex; gap: 10px; }
+        .btn { display: inline-block; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; color: white; text-decoration: none; text-align: center; }
+        .btn-home { background-color: #6c757d; }
+        .btn-login { background-color: #007bff; }
+        .btn-signup { background-color: #28a745; }
+        .btn:hover { opacity: 0.9; }
+        main { padding: 20px; }
+        .form-container { max-width: 400px; margin: 40px auto; padding: 30px; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .form-container h2 { text-align: center; margin-bottom: 25px; color: #333; }
+        .form-container label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        .form-container input[type="text"], .form-container input[type="password"] { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        #error-message { color: #dc3545; background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; display: none; }
+    </style>
+</head>
+<body>
+    <!-- === คัดลอก Header ทั้งหมดจาก index.html มาวางที่นี่ === -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="index.html" class="logo-placeholder">
+                <img src="รูป/f874c784-cdba-4a2c-8941-5e3048b08beb.jpg" alt="โลโก้">
+            </a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="btn btn-home">หน้าหลัก</a>
+            <a href="login.html" class="btn btn-login">เข้าสู่ระบบ</a>
+            <a href="register.html" class="btn btn-signup">สมัครสมาชิก</a>
+        </div>
+    </header>
+    <main>
+        <div class="form-container">
+            <form action="login_process.php" method="post">
+                <h2>เข้าสู่ระบบ</h2>
+                <div id="error-message">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</div>
+                <label for="login-username">ชื่อผู้ใช้:</label>
+                <input type="text" id="login-username" name="username" required>
+                <label for="login-password">รหัสผ่าน:</label>
+                <input type="password" id="login-password" name="password" required>
+                <button type="submit" class="btn btn-login" style="width:100%; margin-top: 15px;">เข้าสู่ระบบ</button>
+            </form>
+        </div>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // ตรวจสอบ error ทั่วไป (เช่น รหัสผ่านผิด)
+        if (urlParams.get('error') === '1') {
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.style.display = 'block';
+        }
+
+        // ตรวจสอบ error กรณีที่ยังไม่ล็อกอินแล้วไปหน้าจอง
+        if (urlParams.get('error') === 'pleaselogin') {
+            const errorMessage = document.getElementById('error-message');
+            errorMessage.textContent = 'กรุณาเข้าสู่ระบบก่อนทำการจอง';
+            errorMessage.style.display = 'block';
+        }
+
+        // ส่วนของการแจ้งเตือนว่าจองสำเร็จ ไม่ควรจะอยู่ในหน้า login.html
+        // แต่มันไม่ได้ทำให้เกิด error จึงไม่เป็นไร (ถ้าจะลบออกก็ได้)
+        if (urlParams.get('booking') === 'success') {
+            alert('ทำการจองบริการสำเร็จแล้ว!');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    });
+</script>
+</body>
+</html>
